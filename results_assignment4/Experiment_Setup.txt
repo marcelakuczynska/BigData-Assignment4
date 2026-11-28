@@ -1,0 +1,21 @@
+ASSIGNMENT 4 - LOCAL JAVA RMI MULTI-PROCESS EXPERIMENT
+WARNING: The professor must approve local multi-worker experiments. This is NOT a multi-machine benchmark.
+Worker framework: Java RMI, 4 separate local JVM worker processes using loopback.
+Worker process startup (not timed): 2680.196 ms
+Java: 21; OS: Windows 11
+CPU from Assignment 1 (same laptop): Intel Core i5-10210U, 4 physical cores, 8 logical processors, 7.72 GiB RAM.
+Runtime available processors: 8
+Matrix sizes: [128, 256, 384, 512, 768]; repetitions: 5; warmups: 2
+Input: Java Random seed=20261128+n, values 0..9, 64-bit long[][] row arrays.
+Basic sequential: i-j-k (same algorithm as Assignment 1 Java baseline).
+Parallel4: i-k-j with 4 threads (algorithmic approach from Assignment 3).
+Distributed1/2/4: i-k-j on 1, 2, 4 remote Java RMI worker JVMs.
+Time: System.nanoTime per call, includes output allocation, task submission, RMI transfer, remote computation and result collection.
+Time EXCLUDES local process startup, registry startup, input generation, initial correctness check and warmup.
+Communication: only an ESTIMATE of primitive long payload bytes, NOT measured IPC/network bytes.
+Worker compute_ms is measured inside each worker; total-minus-max-compute cannot isolate network time.
+Memory: sampled coordinator Java heap during each run and worker Java heap after computing output, NOT peak RSS.
+Processor affinity not configured, Windows/default scheduler; Java GC/JIT threads not controlled.
+No external BLAS or library numerical threads. All four remote worker JVMs are running even when idle.
+Matrix payload budget: 256 MiB (A+B+C elements), 30-second per-call post-run threshold.
+Largest tested n: 768. Optional multi-machine testing not performed.

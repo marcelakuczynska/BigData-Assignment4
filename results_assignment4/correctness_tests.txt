@@ -1,0 +1,6 @@
+Known 2x2, identity and zero: 15/15 passed.
+n=128: all outputs matched basic sequential for all configurations and repetitions.
+n=256: all outputs matched basic sequential for all configurations and repetitions.
+n=384: all outputs matched basic sequential for all configurations and repetitions.
+n=512: all outputs matched basic sequential for all configurations and repetitions.
+n=768: all outputs matched basic sequential for all configurations and repetitions.
